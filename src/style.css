@@ -1,0 +1,60 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0e0e0c;
+  --color-ink-2: #1c1b18;
+  --color-line: #2a2925;
+  --color-line-2: #4a4842;
+  --color-paper: #ede8df;
+  --color-paper-2: #f6f2ea;
+  --color-paper-line: #cfc8bb;
+  --color-muted: #b9b3a8;
+  --color-dim: #8e897f;
+  --color-stone: #5c5850;
+  --color-ember: #ff6b35;
+
+  --font-display: 'Archivo Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+  }
+  body {
+    @apply bg-ink text-paper font-sans antialiased;
+  }
+  a {
+    @apply transition-colors;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-ember;
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 72%;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

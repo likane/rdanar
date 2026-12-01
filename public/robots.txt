@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://robindanar.com/sitemap.xml

@@ -36,12 +36,12 @@ function matches(release: Release): boolean {
 
 function row(release: Release): HTMLTableRowElement {
   const tr = document.createElement('tr')
-  tr.className = 'border-t border-paper-line'
+  tr.className = 'border-t border-line'
   const cells: [string, string][] = [
     [release.artist, 'py-4 pr-4 font-semibold'],
-    [release.record, 'p-4 text-[#3a3732]'],
-    [release.roles.map((k) => roleNames[k]).join(' · '), 'p-4 font-mono text-[13px] whitespace-nowrap'],
-    [release.label, 'py-4 pl-4 text-stone'],
+    [release.record, 'p-4 text-muted'],
+    [release.roles.map((k) => roleNames[k]).join(' · '), 'p-4 font-mono text-[13px] whitespace-nowrap text-paper'],
+    [release.label, 'py-4 pl-4 text-dim'],
   ]
   for (const [text, cls] of cells) {
     const td = document.createElement('td')
@@ -63,7 +63,7 @@ function render(): void {
 
   const canToggle = !searching && results.length > COLLAPSED_COUNT
   toggle.hidden = !canToggle
-  toggle.textContent = state.expanded ? 'Show fewer' : `Show all ${results.length}`
+  toggle.textContent = state.expanded ? 'Show fewer' : 'Show all'
   toggle.setAttribute('aria-expanded', String(state.expanded))
 
   filterButtons.forEach((btn) => {
